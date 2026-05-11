@@ -1,0 +1,59 @@
+# ============================================================
+# Multi-Agent Collaborative Operations Automation System
+# Configuration
+# ============================================================
+
+server:
+  host: "0.0.0.0"
+  port: 8000
+  reload: false
+
+llm:
+  api_key: "your-api-key-here"
+  base_url: "https://api.openai.com/v1"
+  model: "gpt-4o"
+  temperature: 0.7
+  max_tokens: 4096
+  timeout: 60
+
+agents:
+  coordinator:
+    name: "协调者"
+    description: "负责任务分解和 Agent 调度"
+    model: "gpt-4o"
+    temperature: 0.3
+
+  data_analyst:
+    name: "数据分析师"
+    description: "负责数据处理、统计分析和报表生成"
+    model: "gpt-4o"
+    temperature: 0.2
+
+  monitor:
+    name: "监控员"
+    description: "负责系统巡检、资源监控和异常告警"
+    model: "gpt-4o"
+    temperature: 0.1
+
+  executor:
+    name: "执行者"
+    description: "负责文件操作和命令执行"
+    model: "gpt-4o"
+    temperature: 0.1
+
+  content_creator:
+    name: "内容创作者"
+    description: "负责文案生成和报告撰写"
+    model: "gpt-4o"
+    temperature: 0.8
+
+database:
+  path: "data/operations.db"
+
+memory:
+  max_entries: 1000
+  ttl_seconds: 3600
+
+logging:
+  level: "INFO"
+  file: "logs/system.log"

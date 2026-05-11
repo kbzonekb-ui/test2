@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multi-Agent Ops — 多Agent协同运营自动化系统</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div id="app">
+    <!-- Header -->
+    <div class="header">
+        <div class="logo">🤖 <span>Multi-Agent</span> Ops</div>
+        <div id="header-stats" style="display:flex;gap:10px;margin-left:auto;"></div>
+    </div>
+
+    <!-- Left: Agents -->
+    <div class="left-panel">
+        <div class="panel-title">🖥 Agent 团队</div>
+        <div id="agent-list">
+            <div style="color:var(--text-muted);font-size:13px;">连接中...</div>
+        </div>
+    </div>
+
+    <!-- Center: Tasks -->
+    <div class="center-panel">
+        <div class="task-form">
+            <h3>📋 创建运营任务</h3>
+            <input type="text" id="task-title" placeholder="任务标题（例如：每日数据报表生成）" autofocus>
+            <textarea id="task-desc" placeholder="任务描述（例如：读取今日销售数据 CSV，分析趋势，生成 HTML 报表并发送通知）"></textarea>
+            <div style="display:flex;gap:10px;">
+                <select id="task-priority" style="width:140px;">
+                    <option value="normal">普通优先级</option>
+                    <option value="high">高优先级</option>
+                    <option value="low">低优先级</option>
+                    <option value="critical">紧急</option>
+                </select>
+                <button class="btn btn-primary" onclick="submitTask()">🚀 提交任务</button>
+            </div>
+        </div>
+
+        <div class="panel-title">📊 任务列表</div>
+        <div id="task-list">
+            <div style="color:var(--text-muted);font-size:13px;">暂无任务</div>
+        </div>
+    </div>
+
+    <!-- Right: Log -->
+    <div class="right-panel">
+        <div class="panel-title">📜 实时日志</div>
+        <div id="log-list">
+            <div style="color:var(--text-muted);font-size:13px;">等待事件...</div>
+        </div>
+    </div>
+</div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
